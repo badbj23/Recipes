@@ -1,0 +1,1 @@
+export const API_URL = "https://recipes-xzu2.onrender.com"
