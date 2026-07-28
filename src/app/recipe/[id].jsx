@@ -10,6 +10,7 @@ import {Ionicons} from "@expo/vector-icons";
 import {COLORS} from "../../../constants/colors";
 import {LinearGradient} from "expo-linear-gradient";
 import { Image } from "expo-image";
+import {WebView} from "react-native-webview";
 
 
 const RecipeDetails = () => {
@@ -141,8 +142,93 @@ const RecipeDetails = () => {
 
                         </TouchableOpacity>
 
+                        <View style={recipeDetailStyles.titleSection}>
+                            <View style={recipeDetailStyles.categoryBadge}>
+                                <Text style={recipeDetailStyles.categoryText}>{recipe.category}</Text>
+                            </View>
+                            <Text style={recipeDetailStyles.recipeTitle}>{recipe.title}</Text>
+                            {recipe.area && (
+                                <View style={recipeDetailStyles.locationRow}>
+                                    <Ionicons name="location" size={16} color={COLORS.white} />
+                                    <Text style={recipeDetailStyles.locationText}>{recipe.area} Cuisine</Text>
+                                </View>
+                            )}
+
+                        </View>
+
                     </View>
+                    <View style={recipeDetailStyles.contentSection}>
+                        <View style={recipeDetailStyles.statsContainer}>
+                            <View style={recipeDetailStyles.statCard}>
+                                <LinearGradient colors={["#FF6B6B", "#FF8E53"]} style={recipeDetailStyles.statIconContainer}>
+                                    <Ionicons name="time" size={20} color={COLORS.white} />
+                                </LinearGradient>
+                                <Text style={recipeDetailStyles.statValue}>{recipe.cookTime}</Text>
+                                <Text style={recipeDetailStyles.statLabel}>Prep Time</Text>
+                            </View>
+                            <View style={recipeDetailStyles.statCard}>
+                                <LinearGradient colors={["#4ECDC4", "#44A08D"]} style={recipeDetailStyles.statIconContainer}>
+                                    <Ionicons name="people" size={20} color={COLORS.white} />
+                                </LinearGradient>
+                                <Text style={recipeDetailStyles.statValue}>{recipe.servings}</Text>
+                                <Text style={recipeDetailStyles.statLabel}>Servings</Text>
+                            </View>
+                        </View>
+                    </View>
+                    {recipe.youtubeUrl && (
+                        <View style={recipeDetailStyles.sectionContainer}>
+                            <View style={recipeDetailStyles.sectionTitleRow}>
+                                <LinearGradient colors={["#FF0000", "#CC0000"]} style={recipeDetailStyles.sectionIcon}>
+                                    <Ionicons name="play" size={16} color={COLORS.white} />
+                                </LinearGradient>
+
+                                <Text style={recipeDetailStyles.sectionTitle}>Video Tutorial</Text>
+
+                            </View>
+                            <View style={recipeDetailStyles.videoCard}>
+                                <WebView style={recipeDetailStyles.webview}
+                                         source={{ uri: getYoutube(recipe.youtubeUrl) }}
+                                         allowsFullscreenVideomediaPlaybackRequiresUserAction={false}>
+
+                                </WebView>
+                            </View>
+
+                        </View>
+                    )}
+
+                    <View style={recipeDetailStyles.sectionContainer}>
+                        <View style={recipeDetailStyles.sectionTitleRow}>
+                            <LinearGradient colors={[COLORS.primary, COLORS.primary + "80"]}
+                                            style={recipeDetailStyles.sectionIcon}>
+                                <Ionicons name="list" size={16} color={COLORS.white} />
+                            </LinearGradient>
+                            <Text style={recipeDetailStyles.sectionTitle}>Ingredients</Text>
+                            <View style={recipeDetailStyles.countBadge}>
+                                <Text style={recipeDetailStyles.countText}>{recipe.ingredients.length}</Text>
+                            </View>
+                        </View>
+
+                        <View style={recipeDetailStyles.ingredientsGrid}>
+                            {recipe.ingredients.map((ingredient, index) => (
+                                <View key={index} style={recipeDetailStyles.ingredientCard}>
+                                    <View style={recipeDetailStyles.ingredientNumber}>
+                                        <Text style={recipeDetailStyles.ingredientNumberText}>{index + 1}</Text>
+                                    </View>
+                                    <View>
+                                        
+                                    </View>
+                                </View>
+
+
+                            ))}
+
+                        </View>
+
+                    </View>
+
+
                 </View>
+
 
             </ScrollView>
         </View>
